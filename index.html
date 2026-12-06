@@ -463,10 +463,10 @@ footer .credit b{color:#fff}
         <span class="kicker">El coach</span>
         <h2 class="name-slot">Jonathan Rivera</h2>
         <p class="role">Skill Coach · Baloncesto</p>
-        <p>Este bloque se completa con su historia real: <b>años de experiencia, categorías y equipos con los que ha trabajado, y su filosofía de desarrollo</b>. La idea del diseño es que su credibilidad se lea en segundos: quién es, a quién ha desarrollado y cómo entrena.</p>
-        <p>El texto final lo escribe él con sus palabras — aquí solo va la estructura para que veas dónde cae cada cosa en la página.</p>
+        <p>Su historia se cuenta aquí <b>en sus propias palabras</b>: de dónde viene como jugador y coach, los equipos y categorías con los que ha trabajado, y lo que lo trajo a dedicarse al desarrollo individual.</p>
+        <p>Jonathan va compartiendo su trayectoria paso a paso, y este espacio se va completando con cada dato que él confirma — <b>nada se publica sin que salga de él</b>.</p>
         <div class="cred">
-          <div><b>Trayectoria</b>Equipos, ligas y categorías — por confirmar</div>
+          <div><b>Trayectoria</b>Se publica aquí según Jonathan la vaya compartiendo</div>
           <div><b>Especialidad</b>Área fuerte de su entrenamiento — por confirmar</div>
           <div><b>Zona de trabajo</b>Pueblo y canchas donde ofrece sesiones — por confirmar</div>
           <div><b>Edades</b>Rango de jugadores que atiende — por confirmar</div>
@@ -525,7 +525,7 @@ footer .credit b{color:#fff}
       </details>
       <details class="faq">
         <summary>¿Cómo se reserva y se paga?<span class="pm">+</span></summary>
-        <div class="ans"><p>Se escribe por WhatsApp con el tipo de sesión y la disponibilidad, y el coach confirma el espacio. Las tarifas y el método de pago se publican aquí en la versión final, con los datos reales del coach.</p></div>
+        <div class="ans"><p>Se reserva por WhatsApp: abajo armas tu mensaje con el tipo de sesión, tu nivel y lo que quieres mejorar, y el coach confirma día, hora y cancha. La tarifa se confirma en esa misma conversación.</p></div>
       </details>
     </div>
   </div>
@@ -537,12 +537,12 @@ footer .credit b{color:#fff}
     <div class="book-grid">
       <div class="reveal">
         <span class="kicker">Reservar</span>
-        <h2>Arma tu mensaje de reserva</h2>
-        <p style="color:var(--muted);max-width:32rem">Así funcionaría la reserva en la página final: el jugador llena esto y el mensaje llega listo al WhatsApp del coach, sin formularios complicados ni registros.</p>
+        <h2>Tu próximo paso empieza con un mensaje</h2>
+        <p style="color:var(--muted);max-width:32rem">Sin registros ni formularios largos: llenas esto y el mensaje sale escrito en el tono de JRR5 — directo y al grano — listo para enviarse al WhatsApp del coach.</p>
         <ol class="steps-mini">
           <li><span class="n">1</span><p><b>Escoge el formato</b> — privada, grupo pequeño o clínica.</p></li>
-          <li><span class="n">2</span><p><b>Cuéntanos del jugador</b> — edad, nivel y qué quiere mejorar.</p></li>
-          <li><span class="n">3</span><p><b>Envía el mensaje</b> — el coach confirma día, hora y cancha.</p></li>
+          <li><span class="n">2</span><p><b>Di qué quieres dominar</b> — tu nivel y la parte de tu juego que vas a trabajar.</p></li>
+          <li><span class="n">3</span><p><b>Envía el mensaje</b> — el coach confirma día, hora y cancha, y a trabajar.</p></li>
         </ol>
       </div>
       <div class="book-card reveal">
@@ -572,15 +572,15 @@ footer .credit b{color:#fff}
             <label for="f-meta">¿Qué quieres mejorar?</label>
             <textarea id="f-meta" placeholder="Ej. Mi tiro de tres y el manejo con la mano izquierda"></textarea>
           </div>
-          <button class="btn btn-red" type="submit" style="width:100%">Crear mensaje de reserva</button>
+          <button class="btn btn-red" type="submit" style="width:100%">Crear mi mensaje de reserva</button>
         </form>
         <div class="msg-out" id="msgOut" aria-live="polite">
-          <h3>Tu mensaje, listo para enviar</h3>
+          <h3>Tu mensaje de reserva</h3>
           <pre id="msgText"></pre>
           <button class="btn btn-ghost" id="copyBtn" type="button">Copiar mensaje</button>
           <p class="book-note" id="copyNote" style="margin:.8rem 0 0"></p>
         </div>
-        <p class="book-note">Demostración del diseño: en la página final, este botón abre el WhatsApp del coach con el mensaje ya escrito.</p>
+        <p class="book-note">Al enviarlo, el coach te confirma disponibilidad, tarifa y cancha.</p>
       </div>
     </div>
   </div>
@@ -638,15 +638,15 @@ footer .credit b{color:#fff}
     var nombre = document.getElementById('f-nombre').value.trim() || '[Tu nombre]';
     var tipo = document.getElementById('f-tipo').value;
     var nivel = document.getElementById('f-nivel').value;
-    var meta = document.getElementById('f-meta').value.trim() || 'Quiero mejorar mi juego en general.';
-    msgText.textContent = 'Saludos, soy ' + nombre + '. Me interesa una ' + tipo.toLowerCase() + '.\nNivel/categoría: ' + nivel + '.\nQuiero trabajar: ' + meta + '\n¿Me puede compartir disponibilidad y tarifa? ¡Gracias!';
+    var meta = document.getElementById('f-meta').value.trim() || 'Quiero dominar los detalles de mi juego.';
+    msgText.textContent = 'Saludos, Coach Jonathan. Soy ' + nombre + ' y quiero entrenar con JRR5 Basketball Training para dominar los detalles de mi juego.\n\n• Sesión que me interesa: ' + tipo + '\n• Nivel/categoría: ' + nivel + '\n• Lo que quiero mejorar: ' + meta + '\n\n¿Cuándo podemos coordinar la primera sesión? Quedo pendiente de su disponibilidad y la tarifa. ¡Gracias!';
     msgOut.classList.add('show');
     copyNote.textContent = '';
     msgOut.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   });
   document.getElementById('copyBtn').addEventListener('click', function () {
     var txt = msgText.textContent;
-    function done() { copyNote.textContent = 'Mensaje copiado. Pégalo en el WhatsApp del coach.'; }
+    function done() { copyNote.textContent = 'Mensaje copiado. Pégalo en el WhatsApp del coach y a trabajar.'; }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(txt).then(done, function () { copyNote.textContent = 'No se pudo copiar automático — mantén presionado el mensaje para copiarlo.'; });
     } else {
