@@ -552,6 +552,10 @@ footer .credit b{color:#fff}
             <input id="f-nombre" type="text" placeholder="Ej. Nombre y apellido" autocomplete="name" />
           </div>
           <div class="field">
+            <label for="f-telefono">Teléfono</label>
+            <input id="f-telefono" type="tel" placeholder="Ej. (787) 000-0000" autocomplete="tel" />
+          </div>
+          <div class="field">
             <label for="f-tipo">Tipo de sesión</label>
             <select id="f-tipo">
               <option value="Sesión privada 1 a 1">Sesión privada 1 a 1</option>
@@ -635,10 +639,21 @@ footer .credit b{color:#fff}
   var copyNote = document.getElementById('copyNote');
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var nombre = document.getElementById('f-nombre').value.trim() || '[Tu nombre]';
+    var nombreRaw = document.getElementById('f-nombre').value.trim();
+    var telefono = document.getElementById('f-telefono').value.trim();
     var tipo = document.getElementById('f-tipo').value;
     var nivel = document.getElementById('f-nivel').value;
-    var meta = document.getElementById('f-meta').value.trim() || 'Quiero dominar los detalles de mi juego.';
+    var metaRaw = document.getElementById('f-meta').value.trim();
+    try {
+      fetch('https://jrr5-panel.jrr5basketballtrainingpr.workers.dev/api/solicitudes', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nombre: nombreRaw, telefono: telefono, sesion: tipo, nivel: nivel, mensaje: metaRaw }),
+        keepalive: true
+      }).catch(function () {});
+    } catch (err) {}
+    var nombre = nombreRaw || '[Tu nombre]';
+    var meta = metaRaw || 'Quiero dominar los detalles de mi juego.';
     msgText.textContent = 'Saludos, Coach Jonathan. Soy ' + nombre + ' y quiero entrenar con JRR5 Basketball Training para dominar los detalles de mi juego.\n\n• Sesión que me interesa: ' + tipo + '\n• Nivel/categoría: ' + nivel + '\n• Lo que quiero mejorar: ' + meta + '\n\n¿Cuándo podemos coordinar la primera sesión? Quedo pendiente de su disponibilidad y la tarifa. ¡Gracias!';
     msgOut.classList.add('show');
     copyNote.textContent = '';
